@@ -1,0 +1,16 @@
+{
+  "CORSRules": [
+    {
+      "ID": "synq-music",
+      "AllowedOrigins": [
+        "http://127.0.0.1:5175",
+        "http://localhost:5175",
+        "https://watchsynq.example"
+      ],
+      "AllowedMethods": ["GET", "HEAD", "PUT"],
+      "AllowedHeaders": ["Content-Type", "Range"],
+      "ExposeHeaders": ["Content-Range", "Accept-Ranges"],
+      "MaxAgeSeconds": 600
+    }
+  ]
+}
