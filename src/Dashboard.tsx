@@ -176,13 +176,19 @@ export function Dashboard({ userId, incomingInvite, openRoom, showDeviceCode, tv
     const version = directoryVersion.current
     setLoading(true)
     setListError('')
-    const timeout = AbortSignal.timeout(15_000)
+    let disposed = false
+    let timedOut = false
+    const timeout = window.setTimeout(() => {
+      timedOut = true
+      controller.abort()
+    }, 15_000)
 
     void (async () => {
       try {
+        // Optional room fields depend on the database migration level.
         const { data, error } = await client.from('rooms')
-          .select('id, host_id, name, created_at, slug, invite_code, picture')
-          .order('created_at', { ascending: false }).abortSignal(AbortSignal.any([controller.signal, timeout]))
+          .select('*')
+          .order('created_at', { ascending: false }).abortSignal(controller.signal)
         if (error) throw error
         if (!controller.signal.aborted && directoryVersion.current === version) {
           const directory = data.map(({ id, host_id, name, created_at, slug, invite_code, picture }) =>
@@ -191,14 +197,22 @@ export function Dashboard({ userId, incomingInvite, openRoom, showDeviceCode, tv
           setRooms(directory)
           setResolved(true)
         }
-      } catch {
-        if (!controller.signal.aborted && directoryVersion.current === version) setListError(timeout.aborted ? 'The room request timed out.' : 'Could not load your rooms.')
+      } catch (cause) {
+        if (!disposed && directoryVersion.current === version) {
+          const detail = cause && typeof cause === 'object' && 'message' in cause && typeof cause.message === 'string' ? cause.message : ''
+          setListError(timedOut ? 'The room request timed out.' : detail || 'Could not load your rooms.')
+        }
       } finally {
-        if (!controller.signal.aborted && directoryVersion.current === version) setLoading(false)
+        window.clearTimeout(timeout)
+        if (!disposed && directoryVersion.current === version) setLoading(false)
       }
     })()
 
-    return () => controller.abort()
+    return () => {
+      disposed = true
+      window.clearTimeout(timeout)
+      controller.abort()
+    }
   }, [refresh, userId])
 
   async function createRoom(event: FormEvent<HTMLFormElement>) {
