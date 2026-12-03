@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Return to Synq Music</title></head>
+<body><p>Returning to your Synq room…</p><script>
+const destination = new URL(sessionStorage.getItem('synq.music.returnUrl') || '/', location.origin)
+sessionStorage.removeItem('synq.music.returnUrl')
+if (destination.origin === location.origin && sessionStorage.getItem('auralis.spotify.oauth')) {
+  sessionStorage.setItem('synq.music.spotifyResponse', location.search)
+  location.replace(destination.href)
+} else {
+  location.replace('./')
+}
+</script></body></html>

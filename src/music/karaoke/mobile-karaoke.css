@@ -1,0 +1,165 @@
+@media (max-width: 767px) {
+  .watch-room[data-mobile-karaoke] .screening-stage,
+  .watch-room[data-mobile-karaoke] .screening-stage :is(.stage-container,.stage-area,.stage-tools-frame,.stage-presentation,.active-stage:not([hidden]),.music-stage[data-karaoke]) {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: auto;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+  }
+  .watch-room[data-mobile-karaoke] .music-stage > .stage-mode-heading,
+  .watch-room[data-mobile-karaoke][data-room-keyboard][data-mobile-view=stage] :is(.mobile-comms-dock,.karaoke-song-status) { display: none; }
+
+  .karaoke-stage[data-phone] {
+    --gutter: clamp(12px,4vw,24px);
+    --muted: #ad9d90;
+    --accent: var(--mobile-amber,#e5b486);
+    --line: #dfb89738;
+    background: #100e10;
+    font-variant-numeric: tabular-nums;
+
+    &::before { background-position: 76% center; }
+    &[data-performance=open]::before, &:not([data-view=stage])::before { background-image: none; }
+    &[data-performance=active]::after { background: linear-gradient(110deg,#0d0b0de0,#271812bf,#0c0b0edf); }
+    &:not([data-view=stage])::after { background: radial-gradient(ellipse at 55% 32%,#49312860,transparent 70%),linear-gradient(#0c101b,#151212 85%); }
+
+    button, .karaoke-switch button, .music-player-actions button, .music-player-transport button,
+    .karaoke-lyric-tools summary, select { min-width: 44px; min-height: 44px; }
+    button:active:enabled { filter: brightness(1.13); }
+    input:not([type=range],[type=file],[type=checkbox]),select { font-size: 16px; }
+    .karaoke-toolbar {
+      margin: 0; padding: 0 var(--gutter); flex-wrap: nowrap; justify-content: space-between;
+      background: #100e11e6;
+    }
+    .karaoke-toolbar .karaoke-switch { border: 0; border-radius: 0; background: none; padding: 0; gap: clamp(8px,3vw,20px); }
+    .karaoke-toolbar button { padding: 0 2px; }
+    .karaoke-toolbar [role=tab] { position: relative; color: #ac9c8f; font-size: 16px; }
+    .karaoke-toolbar [aria-selected=true] { color: #ffe2be; background: none; box-shadow: inset 0 -2px var(--accent); }
+    .karaoke-toolbar [aria-selected=true]::after {
+      content: ''; position: absolute; bottom: -2px; left: 50%; width: 6px; height: 6px;
+      transform: translateX(-50%); border-radius: 50%; background: #ffd19a; box-shadow: 0 0 9px #ffbc77;
+    }
+    .karaoke-end { border: 0; color: var(--muted); background: none; font-size: 13px; }
+    .karaoke-invitation {
+      flex: 1 0 clamp(162px,31dvh,310px); box-sizing: border-box;
+      align-items: flex-start; text-align: left; gap: 8px; padding: 18px 8vw;
+      background: linear-gradient(90deg,#080911ed,#0b0a114d 59%,transparent),url('/artwork/karaoke-stage-1200-9b67b48961.webp') 78% center / cover;
+    }
+    .karaoke-eyebrow, .karaoke-seat-heading > span,.karaoke-library-count {
+      font: 500 11px/1.4 var(--font-sans,sans-serif); letter-spacing: .12em; text-transform: uppercase;
+    }
+    .karaoke-invitation h2 { max-width: 6.6ch; font-size: clamp(39px,11vw,54px); line-height: .98; }
+    .karaoke-invitation > p:has(svg) { max-width: 22ch; align-items: flex-start; text-align: left; font-size: 13px; }
+    .karaoke-seat-heading { display: flex; flex: none; align-items: center; justify-content: space-between; padding: 10px var(--gutter) 4px; color: var(--muted); }
+    .karaoke-seat-heading .karaoke-switch { padding: 0; }
+    .karaoke-floor { padding: 8px var(--gutter); }
+    &[data-performance=open] .karaoke-floor { padding: 4px var(--gutter); justify-items: stretch; }
+    .karaoke-seats { gap: 6px; }
+    &[data-performance=open] .karaoke-seats { flex-direction: column; }
+    &[data-performance=open] .karaoke-seat {
+      gap: 7px; padding: 3px 4px 3px 10px; min-height: 48px; border: 1px solid var(--line); border-radius: 28px;
+      justify-content: flex-start; text-align: left; background: #1e1919; font-size: 13px;
+    }
+    .karaoke-seat button { margin-left: auto; flex: none; padding-inline: 10px; }
+    .karaoke-seat[data-unavailable] { opacity: .67; }
+    .karaoke-avatar { width: 26px; height: 26px; color: var(--accent); }
+    .karaoke-performance > .karaoke-actions { padding: 8px var(--gutter); }
+    .karaoke-performance > .karaoke-actions button { flex: 1 1 auto; padding-inline: 8px; font-size: 13px; }
+    .karaoke-status-strip { background: transparent; border: 0; font-size: 12px; }
+
+    &[data-performance=active] .karaoke-floor { order: -1; display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; }
+    &[data-performance=active] .karaoke-seats { flex-wrap: wrap; justify-content: start; }
+    &[data-performance=active] .karaoke-seat {
+      flex-direction: row; width: auto; max-width: 100%; padding: 4px 8px 4px 4px;
+      border: 1px solid var(--line); border-radius: 22px; font-size: 12px;
+    }
+    &[data-performance=active] .karaoke-avatar { width: 27px; }
+    .karaoke-meter { width: 40px; height: 18px; order: 1; }
+    .karaoke-seating-options { padding-inline: var(--gutter); text-align: right; font-size: 12px; color: var(--muted); }
+    .karaoke-seating-options summary { min-height: 44px; align-content: center; cursor: pointer; }
+    .karaoke-audience { position: static; font-size: 11px; }
+    .karaoke-lyric-tools { padding: 0 var(--gutter); }
+    .karaoke-lyric-tools summary { align-content: center; }
+    .karaoke-lines { padding-inline: var(--gutter); }
+    .karaoke-lines li { position: relative; justify-items: start; text-align: left; padding: .14em 0 .14em 14px; font-size: clamp(22px,5.9vw,28px); }
+    .karaoke-lines li[aria-current] { font-size: clamp(27px,8vw,38px); }
+    .karaoke-lines li[aria-current]::before {
+      content: ''; position: absolute; inset: .2em auto .2em 0; width: 2px; background: var(--accent); box-shadow: 0 0 9px #e2a575;
+    }
+    .karaoke-lines li > :is(span,button) { transform: none; text-align: left; max-width: 100%; }
+    .karaoke-lines button { min-height: 44px; }
+    .karaoke-player { padding: 5px var(--gutter) 8px; }
+    .karaoke-player .room-music-player {
+      grid-template: 'timeline timeline' auto 'track transport' auto 'actions actions' auto / minmax(0,1fr) auto;
+      border: 1px solid var(--line); border-radius: 14px; padding: 5px 8px 8px; gap: 4px;
+      background: linear-gradient(125deg,#2a221f,#1a1719 80%);
+    }
+    .music-player-actions { justify-self: stretch; justify-content: stretch; gap: 4px; }
+    .music-player-actions > * { flex: 1; }
+    .music-player-actions button { padding: 4px 7px; }
+    .karaoke-quick-mix { width: auto; }
+    .karaoke-quick-mix input { display: none; }
+    .karaoke-quick-mix button { border: 1px solid var(--line); }
+    .music-player-transport { gap: 0; }
+    .music-player-transport button { padding: 4px; }
+
+    .karaoke-add-songs,.karaoke-mix-panel { padding: 16px var(--gutter); }
+    .karaoke-picker-heading > div { display: none; }
+    .karaoke-picker-heading button { margin-bottom: 8px; }
+    .karaoke-library { grid-template-columns: minmax(0,1fr); }
+    .karaoke-song-search { display: flex; gap: 6px; }
+    .karaoke-song-search input { flex: 1; min-width: 0; border-radius: 99px; }
+    .karaoke-song-search button { flex: none; }
+    .karaoke-collection { border: 0; background: none; padding: 0; }
+    .karaoke-library-results { counter-reset: songs; }
+    .karaoke-library-results li { gap: 5px; min-height: 62px; padding: 6px 0; flex-wrap: nowrap; counter-increment: songs; }
+    .karaoke-library-results li::before { content: counter(songs,decimal-leading-zero); font-size: 11px; color: var(--muted); }
+    .karaoke-library-results .music-player-art { width: clamp(30px,10vw,42px); height: auto; aspect-ratio: 1; }
+    .karaoke-library-results button { padding-inline: 6px; }
+    .karaoke-library-results .karaoke-sing-now { background: #dfb58c; color: #241910; }
+    .karaoke-library-results li > button:last-child { background: none; border: none; color: var(--accent); }
+    .karaoke-library-results li > button:disabled:last-child { opacity: .8; }
+    .karaoke-song-status { align-self: center; max-width: calc(100% - 24px); margin: 4px auto 8px; }
+    .karaoke-song-status strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .karaoke-song-status span,.karaoke-song-status svg { flex: none; }
+    .ah-form-dialog { position: fixed; inset: auto 0 0; width: min(100%,540px); max-width: 100%; max-height: min(84dvh,var(--room-viewport-height,84dvh)); margin: 0 auto; padding: 0; background: #191616; color: var(--text); border: 1px solid var(--line); border-radius: 20px 20px 0 0; }
+    .karaoke-library-upload { position: relative; width: 100%; padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); background: transparent; border: 0; }
+    .karaoke-close-import { position: absolute; right: 8px; top: 8px; }
+    .karaoke-drop { display: none; }
+    .karaoke-upload-title { display: flex; align-items: center; gap: 8px; padding-right: 44px; }
+
+    .karaoke-mix-console { gap: 12px; }
+    .karaoke-mix-heading .karaoke-switch button[aria-pressed=true] { background: var(--mobile-fill,#e5b486); color: #241910; }
+    .karaoke-output-meter { flex: none; width: 40px; height: 16px; }
+    .karaoke-master > canvas { position: absolute; top: 14px; right: 8px; width: 64px; }
+    .karaoke-master input:disabled { opacity: .45; cursor: default; }
+    .karaoke-master { position: relative; padding: 12px 6px 0; }
+    .karaoke-master .karaoke-slider > span { text-transform: uppercase; justify-content: flex-start; color: var(--accent); }
+    .karaoke-master input { height: 44px; touch-action: none; }
+    .karaoke-faders {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr); padding: 16px 10px;
+      border-radius: 15px; border: 1px solid #b791705e;
+      background: repeating-linear-gradient(0deg,transparent 0 39px,#d9b69b1a 39px 40px) center / 92% 65% no-repeat,linear-gradient(130deg,#2d2521,#181618);
+    }
+    label.karaoke-fader { display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; font-size: 12px; }
+    .karaoke-fader output { color: #f6d1aa; font-size: 17px; }
+    .karaoke-fader img { width: 27px; height: 27px; border-radius: 50%; object-fit: cover; }
+    .karaoke-fader input[type=range] {
+      writing-mode: vertical-lr; direction: rtl; appearance: none; touch-action: none; height: clamp(105px,24dvh,240px); width: 44px; margin: 4px 0;
+      background: linear-gradient(to top,#e5b486 var(--level),#110f10 var(--level)) center / 6px 100% no-repeat;
+    }
+    .karaoke-fader input::-webkit-slider-thumb { appearance: none; width: 19px; height: 34px; border-radius: 10px; border: 1px solid #ffdeb7; background: linear-gradient(#c98e61,#ffe1b9); box-shadow: 0 0 14px #dd9f6c50; }
+    .karaoke-fader input::-moz-range-thumb { width: 19px; height: 34px; border-radius: 10px; background: #e5b486; border: 1px solid #ffdeb7; }
+    .karaoke-headphone-note { display: flex; gap: 7px; justify-content: center; align-items: center; font-size: 12px; text-align: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      .karaoke-panel:not([hidden]),.ah-form-dialog[open] { animation: karaoke-enter .18s ease-out; }
+    }
+  }
+  @keyframes karaoke-enter { from { opacity: .55; transform: translateY(3px); } }
+}
