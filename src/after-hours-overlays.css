@@ -1,0 +1,261 @@
+/* The shared palette is inherited only by desktop overlay surfaces. */
+@media (min-width: 781px) {
+  .app-shell:not([data-tv]) {
+    --overlay-paper: var(--after-hours-ink, #36291e);
+    --overlay-secondary: var(--after-hours-muted, #705f51);
+    --overlay-face: #f6eee5;
+    --overlay-raised: #ece0d3;
+    --overlay-well: #fff9f2;
+    --overlay-line: #93735948;
+    --overlay-accent: #86532d;
+    --overlay-action: #eabd90;
+    --overlay-danger: #974434;
+    --overlay-shadow: 0 14px 40px #261c202a, inset 0 1px #ffffffe0;
+    --room-ground: #e9dfd4;
+  }
+  :root[data-theme=dark] .app-shell:not([data-tv]) {
+    --overlay-paper: var(--after-hours-ink, #f3e3d0);
+    --overlay-secondary: #c1afa1;
+    --overlay-face: #242122;
+    --overlay-raised: #342c29;
+    --overlay-well: #191719;
+    --overlay-line: #d6b18b38;
+    --overlay-accent: var(--after-hours-amber, #edb981);
+    --overlay-danger: #f0ac9a;
+    --overlay-shadow: 0 18px 48px #0d090b68, inset 0 1px #f9dfbf13;
+    --room-ground: #141315;
+  }
+
+  .app-shell:not([data-tv]):has(.watch-room) {
+    background: radial-gradient(ellipse at 12% 0%, #ad744518, transparent 58%), var(--room-ground);
+  }
+
+  .app-shell:not([data-tv]) {
+    & :is(.invite-dialog, .ah-form-dialog, .library-track-menu, .room-picture-dialog, .room-menu-panel,
+          .room-mic-toast, .admission-notice, .room-music-panel .toast, .screening-alert,
+          .room-sidebar[data-after-chat] :is(.chat-clear-confirm, .social-status, .comm-tools > .sidebar-heading),
+          .room-sidebar[data-after-chat] .voice-panel, .fullscreen-panel .voice-panel) {
+      --surface: var(--overlay-face);
+      --text: var(--overlay-paper);
+      --muted: var(--overlay-secondary);
+      --placeholder: var(--overlay-secondary);
+      --raised: var(--overlay-raised);
+      --well: var(--overlay-well);
+      --line: var(--overlay-line);
+      --primary-line: var(--overlay-line);
+      --primary-well: var(--overlay-raised);
+      --primary-ink: var(--overlay-accent);
+      --accent: var(--overlay-action);
+      --on-accent: #2f2018;
+      --accent-hover: #f5cb9c;
+      --danger: var(--overlay-danger);
+      --feedback: color-mix(in srgb, var(--overlay-danger) 10%, var(--overlay-face));
+      accent-color: var(--overlay-accent);
+      color: var(--text);
+      scrollbar-color: var(--line) transparent;
+    }
+
+    & :is(dialog.invite-dialog, .ah-form-dialog .modal, dialog.library-track-menu, .room-menu > .room-menu-panel) {
+      border: 1px solid var(--overlay-line);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #b5885d0e, transparent 55%), var(--overlay-face);
+      color: var(--overlay-paper);
+      box-shadow: var(--overlay-shadow);
+    }
+    & :is(.invite-dialog, .ah-form-dialog, .library-track-menu, .room-picture-dialog)::backdrop {
+      background: rgb(12 9 11 / 64%);
+      backdrop-filter: none;
+    }
+    & :is(.invite-dialog, .ah-form-dialog, .library-track-menu)[open],
+    & .room-menu-panel:popover-open, & :is(.room-mic-toast, .admission-notice, .room-music-panel .toast) {
+      animation: ah-surface-in 155ms ease-out both;
+    }
+    & .ah-form-dialog {
+      width: min(400px, calc(100vw - 32px));
+      max-height: calc(100dvh - 32px);
+      margin: auto;
+      padding: 0;
+      overflow: auto;
+      background: transparent;
+      border: none;
+      border-radius: 14px;
+      box-shadow: var(--overlay-shadow);
+    }
+    & .ah-form-dialog .modal { width: 100%; }
+    & :is(.invite-dialog, .ah-form-dialog) h2 {
+      color: var(--overlay-paper);
+      font: 400 clamp(24px, 2.15vw, 32px)/1.12 var(--after-hours-serif, Georgia, serif);
+      letter-spacing: -.027em;
+      text-wrap: balance;
+    }
+    & :is(.invite-dialog, .ah-form-dialog) :is(label, legend) { color: var(--overlay-secondary); }
+    & :is(.invite-dialog, .ah-form-dialog) :is(input:not([type=checkbox],[type=radio],[type=range],[type=hidden]), textarea, select) {
+      border-color: var(--overlay-line);
+      border-radius: 8px;
+      background-color: var(--overlay-well);
+      color: var(--overlay-paper);
+    }
+    & .invite-dialog input::file-selector-button {
+      background: var(--overlay-raised);
+      border: 1px solid var(--overlay-line);
+      color: var(--overlay-paper);
+      border-radius: 5px;
+      padding: 3px 8px;
+      margin-inline-end: 8px;
+      font: inherit;
+    }
+    & :is(.invite-dialog, .ah-form-dialog) :is(.room-form, .modal-icon, .step-icon, .room-option-icon) {
+      background-color: var(--overlay-face);
+      color: var(--overlay-accent);
+    }
+    & .invite-dialog .room-form { color: var(--overlay-paper); }
+    & :is(.invite-dialog, .ah-form-dialog) :is(.room-form-submit, .end-mode-actions, .modal-actions) {
+      border-block-start: 1px solid var(--overlay-line);
+      padding-block-start: 11px;
+    }
+    & :is(.invite-dialog, .ah-form-dialog, .voice-panel) :is(.button-primary, .button.button-primary) {
+      background: linear-gradient(165deg, #f4ceaa, var(--overlay-action));
+      border-color: #d4a478;
+      color: #312118;
+      box-shadow: inset 0 1px #fff5;
+    }
+    & :is(.invite-dialog, .ah-form-dialog) .end-mode-confirm {
+      color: var(--overlay-danger);
+      border-color: color-mix(in srgb, var(--overlay-danger) 45%, transparent);
+      background: var(--feedback);
+    }
+    & :is(.invite-dialog, .ah-form-dialog, .library-track-menu) :is(.dialog-close, .modal-head .icon-button) {
+      border-radius: 50%;
+      color: var(--overlay-secondary);
+      background: var(--overlay-well);
+    }
+    & :is(.invite-dialog, .ah-form-dialog, .room-menu-panel, .library-track-menu, .voice-panel) :focus-visible {
+      outline: 2px solid var(--overlay-accent);
+      outline-offset: 2px;
+    }
+    & :is(.invite-dialog, .ah-form-dialog) :is(.notice[role=alert], .auth-error) {
+      border-inline-start: 2px solid var(--overlay-danger);
+      padding-inline-start: 9px;
+      color: var(--overlay-danger);
+    }
+    & .ah-action-hint {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      padding: 6px 9px;
+      max-width: min(28ch, calc(100vw - 16px));
+      border: 1px solid var(--overlay-line);
+      border-radius: 7px;
+      color: var(--overlay-paper);
+      background: var(--overlay-face);
+      box-shadow: var(--overlay-shadow);
+      font: 500 12px/1.4 var(--font-sans);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .12s ease, display .12s allow-discrete, overlay .12s allow-discrete;
+    }
+    & .ah-action-hint:popover-open { opacity: 1; }
+    @starting-style { & .ah-action-hint:popover-open { opacity: 0; } }
+    & .room-menu > .room-menu-panel[popover] {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      max-width: min(320px, calc(100vw - 16px));
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    & :is(.room-menu > .room-menu-panel, .library-track-menu) :is(button, a) {
+      color: var(--overlay-paper);
+      text-align: start;
+      transition: color .13s ease, background-color .13s ease;
+    }
+    & :is(.room-menu > .room-menu-panel, .library-track-menu) :is(button, a):is(:hover, :focus-visible):not(:disabled) {
+      background: var(--overlay-raised);
+    }
+    & .room-menu-panel :is([aria-current=true], [aria-pressed=true]) { color: var(--overlay-accent); }
+    & :is(.room-menu-panel, .library-track-menu) :is(.room-menu-danger, .danger) { color: var(--overlay-danger); }
+    & .room-menu-panel :is(.room-menu-danger, .danger):not(:first-child) { border-top: 1px solid var(--overlay-line); }
+    & .room-menu-panel .reaction-picks button { text-align: center; border-radius: 9px; }
+    & .room-menu-panel .reaction-picks { background: transparent; }
+    & .library-track-menu header { border-bottom: 1px solid var(--overlay-line); }
+    & .library-track-menu header strong { font: 400 21px/1.2 var(--after-hours-serif, Georgia, serif); }
+
+    & :is(.room-mic-toast, .admission-notice, .room-music-panel .toast, .screening-alert) {
+      border: 1px solid var(--overlay-line);
+      border-inline-start: 2px solid var(--overlay-accent);
+      background: var(--overlay-face);
+      box-shadow: var(--overlay-shadow);
+    }
+    & .screening-alert[role=alert] { border-inline-start-color: var(--overlay-danger); }
+    & :is(.room-sidebar[data-after-chat], .fullscreen-panel) .voice-panel {
+      background: linear-gradient(150deg, #b58e640d, transparent 80%), var(--overlay-face);
+      border-color: var(--overlay-line);
+    }
+    & :is(.room-sidebar[data-after-chat], .fullscreen-panel) .voice-panel h3 {
+      font: 400 19px/1.2 var(--after-hours-serif, Georgia, serif);
+    }
+    & .room-sidebar[data-after-chat] :is(.chat-clear-confirm, .social-status, .comm-tools > .sidebar-heading) {
+      color: var(--overlay-paper);
+      background: var(--overlay-face);
+      border-color: var(--overlay-line);
+    }
+    & .room-sidebar[data-after-chat] .chat-clear-confirm { border-inline-start: 2px solid var(--overlay-danger); }
+    & .room-sidebar[data-after-chat] .chat-clear-confirm .button-primary { color: var(--overlay-danger); background: var(--feedback); }
+    & .voice-panel .voice-audio-settings { background: var(--overlay-well); border-color: var(--overlay-line); }
+    & .voice-panel .voice-audio-settings summary { color: var(--overlay-paper); }
+    & .voice-panel .voice-audio-settings summary::marker { color: var(--overlay-accent); }
+    & .voice-panel .voice-filter-options button[aria-pressed=true] { color: var(--overlay-accent); background: var(--overlay-raised); }
+    & select option { color: var(--overlay-paper); background: var(--overlay-face); }
+  }
+}
+
+/* Also hide the hint on browsers without native popover support. */
+.ah-action-hint:not(:popover-open) { display: none; }
+@supports not selector(:popover-open) {
+  .ah-action-hint { display: none; }
+}
+
+@keyframes ah-surface-in {
+  from { opacity: 0; translate: 0 3px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (min-width: 781px) and (prefers-reduced-motion: reduce) {
+  .app-shell:not([data-tv]) :is(dialog[open], .room-menu-panel:popover-open, .room-mic-toast, .admission-notice, .room-music-panel .toast) {
+    animation: none;
+  }
+  .app-shell:not([data-tv]) .ah-action-hint { transition: none; }
+}
+
+.app-shell dialog.share-invite-dialog {
+  --dialog-padding: clamp(18px, 3vw, 32px);
+  width: min(610px, calc(100% - 28px));
+  border-radius: 22px;
+  background: radial-gradient(ellipse at top left, #bc87501a, transparent 65%), var(--overlay-face, var(--surface));
+}
+.app-shell dialog.share-invite-dialog[open] { gap: 16px; }
+.app-shell dialog.share-invite-dialog > h2 { font: 400 clamp(25px, 3vw, 36px)/1.15 var(--after-hours-serif, Georgia), serif; }
+.app-shell dialog.share-invite-dialog > [aria-label="Invite method"] {
+  gap: 3px;
+  border-radius: 24px;
+  background: var(--well);
+}
+.app-shell dialog.share-invite-dialog > [aria-label="Invite method"] .button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--muted);
+}
+.app-shell dialog.share-invite-dialog > [aria-label="Invite method"] .button[aria-pressed=true] {
+  background: var(--raised);
+  color: var(--primary-ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.app-shell dialog.share-invite-dialog .button { border-radius: 24px; padding-inline: 16px; }
+.app-shell dialog.share-invite-dialog :is(.step-icon,.icon-button) { border-radius: 50%; }
+.app-shell dialog.share-invite-dialog .invite-qr { margin: 0; padding: 9px; border-radius: 14px; background: var(--well); }
+.app-shell dialog.share-invite-dialog .invite-qr > div { overflow: hidden; border-radius: 7px; }
+.app-shell dialog.share-invite-dialog .invite-qr figcaption { font-weight: 500; }
+.app-shell dialog.share-invite-dialog input { border-radius: 10px; }
+.app-shell dialog.share-invite-dialog .device-invite .button { justify-self: start; }

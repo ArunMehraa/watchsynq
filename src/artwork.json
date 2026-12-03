@@ -1,0 +1,107 @@
+{
+  "/transform/gallery-master.png": {
+    "preview": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAACwBQCdASogABMAPu1qqU8ppiOiMBgIATAdiWwAqSbevgBBJTEeolmUpiL1rwMDkSILRnij6AAA/vKpCajeuy0LNgbSZGZmOMwE3/Qy2/8kFTIyJ40fLtqgV2od2D5UxxkUd+++ZbN9YUNsdretrLLyqsOUzIyZB/L2QJxrkiruM9nHuujvX/R7Q7TbS+kGY9ibR6zuIJ0gEX6Ds5uM9LQT9Dehlblsx4e1uTMAlTJ7FKzdDqVQ67AAAAA=",
+    "160": "/artwork/gallery-master-160-b69d10bf69.webp",
+    "640": "/artwork/gallery-master-640-310a55b10e.webp",
+    "1200": "/artwork/gallery-master-1200-9af5224328.webp",
+    "1680": "/artwork/gallery-master-1680-371d2b6dae.webp"
+  },
+  "/transform/hero-master.png": {
+    "preview": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwBACdASogABMAPu1kqU2ppaQiMAgBMB2JbAC06CHfiOfKNJNYTxW7Wz+gAAD+8MkULx2FYF/SZkPIIht3h3Eli3AbkiwpYNx8aQtkpBs3kbvnh6U4tI9R8ockVTTwBdg8r2QFtqZjutohrmeFuX5TzjA5D69hbrgJW1J6O7bkuTgA",
+    "160": "/artwork/hero-master-160-54378ec1ca.webp",
+    "640": "/artwork/hero-master-640-a495d9abb1.webp",
+    "1200": "/artwork/hero-master-1200-3dea4a547c.webp",
+    "1680": "/artwork/hero-master-1680-ca2221c461.webp"
+  },
+  "/transform/karaoke-master.png": {
+    "preview": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASogABMAPu1kqU2ppaOiMAgBMB2JYwC7ACFS28a4n4VaZEPEy4AA/vKhEd/bNJgdFcHqoHVJgZAEA5WqSShrYZFXo3ecM8VzOZpzt9TL7M2RbOWva9dkca2AzeAAAA==",
+    "160": "/artwork/karaoke-master-160-e9cd112217.webp",
+    "640": "/artwork/karaoke-master-640-8117745b94.webp",
+    "1200": "/artwork/karaoke-master-1200-1a6c8c10ad.webp",
+    "1680": "/artwork/karaoke-master-1680-26ebdb89a8.webp"
+  },
+  "/transform/karaoke-stage.webp": {
+    "preview": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABwBACdASogABMAPu1kqU2ppaOiMAgBMB2JYwC7ACFSyJfCMVRdvH+zhr2voAD+8qER39s1HH01ZSn0ozsF177IpcA95IsTCW9lk69zdI7t2+txV+X7Xq80V/ZTFgAA",
+    "160": "/artwork/karaoke-stage-160-5ebbdb914f.webp",
+    "640": "/artwork/karaoke-stage-640-fb3f8afdec.webp",
+    "1200": "/artwork/karaoke-stage-1200-9b67b48961.webp",
+    "1680": "/artwork/karaoke-stage-1680-f2ddc8a9b6.webp"
+  },
+  "/transform/listen-master.png": {
+    "preview": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAACwBQCdASogABMAPu1gqE4ppSOiMBgMATAdiWwAnTKEfOgVGdX2JobTo6VUE5flKtpIP+rXipgA/tx1MgjWqMx1gPDmLIo0bQgpN+hJ/QCkxU6vFulg5h07soXeCHUbQpePkdV3BNI1M/ahdwXLkXQXUclenZFOcQ2haN6WvsMzUTBwTnL90NBn1YUjzJHDrqSIHbsIxSi6BCGtTUHA35Hv4DvkCyoevnkq+FnWx3wlLOQxowjjhwG+AAA=",
+    "160": "/artwork/listen-master-160-35352a6575.webp",
+    "640": "/artwork/listen-master-640-125991729d.webp",
+    "1200": "/artwork/listen-master-1200-ed4375c64c.webp",
+    "1680": "/artwork/listen-master-1680-987c1f25b4.webp"
+  },
+  "/transform/micimage.png": {
+    "preview": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABQBQCdASogABIAPu1mqU2ppaOiMAgBMB2JYwDFCyGDUwjJm6q26spxrDvgUlaUOLrc6lwA/vKrb9l4hXdSAsGBP6b9ubJFi/5YyITwZGDqdzx8gmLQhuqKKvF89ut7UujPe6fi97G+8Z01H+DCueAc+VvBGmN87BJsF1Luwt+/u780f6Nbw0LC8AA=",
+    "160": "/artwork/micimage-160-ee813ec283.webp",
+    "640": "/artwork/micimage-640-593f2c6fed.webp",
+    "1200": "/artwork/micimage-1200-918d3d7446.webp",
+    "1680": "/artwork/micimage-1680-5c81b79631.webp"
+  },
+  "/transform/room-conservatory.webp": {
+    "preview": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAQBQCdASogABMAPu1urlIppiQiqAgBMB2JYjyFHguBDiq2wAV0MzeLiohw9frCZ24AAP72zPliCZ3zIIPtKq9W2OSCgwaVchqBZlBFQTflkYASHzF6L5tD1eQEj7a+hVyocOXm5mtzncjlDr9EQsuHXcbzXYliMaUR/r+L7Mc10vxtWpYR7oYDEmNebMW+w6yN79IWUYSv8eUQiQR5AAAA",
+    "160": "/artwork/room-conservatory-160-42506dd242.webp",
+    "640": "/artwork/room-conservatory-640-4f98af7937.webp",
+    "1200": "/artwork/room-conservatory-1200-a5b1ca9260.webp",
+    "1680": "/artwork/room-conservatory-1680-256e3cfa4d.webp"
+  },
+  "/transform/room-library.webp": {
+    "preview": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBACdASogABMAPu1wsFIppiSiqAgBMB2JQBjeitNFCF8zKEB82NCRbLMAAP766kdUHtCjoqZRVnblsjMFpCJt+r9plm2SCOW42RUW2Rg1eXUs2pkV9mZzXFy7BfeAd50b+dtqqaRXWAkKspdQEmrvqgqqYulVyWxtwB2iEPh3ahyczTCGIgCuvAy/3lMBwBJLWnYAAAA=",
+    "160": "/artwork/room-library-160-2c6776fa46.webp",
+    "640": "/artwork/room-library-640-8d0cc69f0b.webp",
+    "1200": "/artwork/room-library-1200-d7c9dc3c34.webp",
+    "1680": "/artwork/room-library-1680-4eec888fe3.webp"
+  },
+  "/transform/room-observatory.webp": {
+    "preview": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwBACdASogABMAPu1qq1EppaOiqAqpMB2JYwC7Ef/gXkfTvjCogO0xxt4QWOGNnjgA/vnBY3DLmC4apmXE9zKG7qZLyzJhsIjSc2xr/EgcKPR2eZvKJ5WMWuFFZGg0Z2iUz2WdHtF3LH6epmJHpPS3LP8RCXtJ8Fjz5J2Akw1Z1QOuzQSF+GiDiqX/7iAAAAA=",
+    "160": "/artwork/room-observatory-160-126214825f.webp",
+    "640": "/artwork/room-observatory-640-bc1fd92c09.webp",
+    "1200": "/artwork/room-observatory-1200-af7c9364f6.webp",
+    "1680": "/artwork/room-observatory-1680-81a5a97db6.webp"
+  },
+  "/transform/room-screening.webp": {
+    "preview": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASogABMAPu1mqk8ppaOjKA1RMB2JQBibClv6HDJWRqNJwEAAAP71aVsJz4Of4+4gx8N63MB2IWXeOoI0BMThwylKTaDl8P9ONbVzBgDmjUo5TBrYoRqL8ZxQdtBzAQSd9QXkYH9AAAA=",
+    "160": "/artwork/room-screening-160-db1690c011.webp",
+    "640": "/artwork/room-screening-640-3123680bd1.webp",
+    "1200": "/artwork/room-screening-1200-12df6a865d.webp",
+    "1680": "/artwork/room-screening-1680-41f7d4a497.webp"
+  },
+  "/transform/room-vinyl.webp": {
+    "preview": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwBACdASogABMAPu1ur1KppiQiqAgBMB2JQBA3Qs1cgThnxEn5nPmhc8ihIOFS8wAA/vplBhl6AqShkRiKdmOD/UY2CdKUV77Wn9oMPGRfQ9puDaqTzU7lm8TlJNR1781HysyNk9i0BTDkUH0w9kl7X6TCUREYolBroWUBqxAAAA==",
+    "160": "/artwork/room-vinyl-160-61023baf40.webp",
+    "640": "/artwork/room-vinyl-640-34009554af.webp",
+    "1200": "/artwork/room-vinyl-1200-025a547c67.webp",
+    "1680": "/artwork/room-vinyl-1680-844cb47e82.webp"
+  },
+  "/transform/rooms-stage-master.png": {
+    "preview": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASogABIAPu1iqU2ppaQiMAgBMB2JQAAKVNd/piAgospqeAD+70v9+SqKFftighPAQ3trrOsD0ufQn5WSKdtpTPpkcDOO/bu3NveTKGXhYhSqu+iERUoYprLFR0LJUAAA",
+    "160": "/artwork/rooms-stage-master-160-949014912b.webp",
+    "640": "/artwork/rooms-stage-master-640-4bf0ff66e5.webp",
+    "1200": "/artwork/rooms-stage-master-1200-8fbdd4fe12.webp",
+    "1680": "/artwork/rooms-stage-master-1680-2d18529228.webp"
+  },
+  "/transform/share-screen.webp": {
+    "preview": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAADwBQCdASogACgAPt1Wok2opKMiNVv8ARAbiWIAnTMWgbRGPxIV3/4tgiAaEuYvcpBpUh3/bNu3oAD+5tGSOqcn4I7nfvmPxN8pkluKLCblKV/Wmk7ny1/k8vla7ALs5TPwpJkSMEYoVEpc5zA+6CoMETbET8RllokNp47M8ab5DwWjA5DrEoW6ZvthRSL/z79+DINf9EAgNp5kNZpuZck2KuFdmrUQqUyd3Wv1iSeDaK23TT5BJyl2Dyt+w70oWJwfz/sq9Hw2UBkaFxYW2PVK0ViER6AA",
+    "160": "/artwork/share-screen-160-f5a08f6aca.webp",
+    "640": "/artwork/share-screen-640-11446b5cb2.webp",
+    "1200": "/artwork/share-screen-1200-98cadb1169.webp",
+    "1680": "/artwork/share-screen-1680-8204b525b2.webp"
+  },
+  "/transform/sync-offline.webp": {
+    "preview": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAACQBQCdASogACgAPt1cpE2opSOiNUgBEBuJYgCsM5NxMBSqDbjdvv+tsJrvLCBdCZrO78e6AAD+8qtmJdEWoohaJ9G5nO9MT9ZUp0d7kxtGq0HW57JqvnehMIcwKxFSVSqgJvAWx96q8sUqlqdITMV/TcIQ5PlQ3lCf6MzkBf4IPep33cdHomwMPEXrB5qRtXZzIT6xYbdI+TTwqpNNppzDgkB6Vuav5hLLc1EbPBHFh+Me2eFVVs9eqFxRvnB45BGvpSBMACKAAA==",
+    "160": "/artwork/sync-offline-160-a3e14f380b.webp",
+    "640": "/artwork/sync-offline-640-98b0ee0fe4.webp",
+    "1200": "/artwork/sync-offline-1200-fefdca799b.webp",
+    "1680": "/artwork/sync-offline-1680-85a53e4e88.webp"
+  },
+  "/transform/watch-master.png": {
+    "preview": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACQBQCdASogABMAPuFgp02opaOiMAwBEBwJZACdMwIgdAcpF5DVx+R2oB/2/EeV500pEdMwAAD+8RPQuh+3DFSPW4zy+BerAL34Gh4HYTXGqrmxnFe0J+uaBGuiSVXtO0HsssekmlMYMo9BlXkshqtK7k+FuPOfbMKCqsjwOAV8XcpAIECh5UXWCc47pjtCMJRjjpxuvubCPTc/5C7+E4VHcRRl8AAA",
+    "160": "/artwork/watch-master-160-24ed5dc584.webp",
+    "640": "/artwork/watch-master-640-e9ba846aa0.webp",
+    "1200": "/artwork/watch-master-1200-8cf1d55b72.webp",
+    "1680": "/artwork/watch-master-1680-703ebfe783.webp"
+  }
+}

@@ -1,0 +1,98 @@
+:root {
+  --motion-touch: 130ms;
+  --motion-control: 210ms;
+  --motion-view: 300ms;
+  --motion-scene: 400ms;
+  --motion-stagger: 26ms;
+  --ease-settle: cubic-bezier(.2,.75,.25,1);
+  --ease-press: cubic-bezier(.25,.8,.4,1.12);
+}
+
+@keyframes synq-view-in { from { opacity: 0; translate: 0 4px; } }
+@keyframes synq-fade-in { from { opacity: 0; } }
+
+:where(.cp-stage, .app-shell:not([data-tv])) :where(button, a[href], input, select, textarea):focus-visible {
+  outline: 2px solid var(--primary-ink, currentColor);
+  outline-offset: 2px;
+}
+
+.ah-bay-placeholder { pointer-events: none; }
+.ah-bay-placeholder i, .search-placeholders i {
+  display: block;
+  width: 64%;
+  height: .8em;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: .13;
+}
+.ah-bay-placeholder i + i, .search-placeholders i + i { width: 38%; height: .6em; margin-top: .65em; }
+.gallery-mat > img[data-ready=false] { opacity: 0; animation: none; }
+.gallery-decode { position: absolute; color: var(--gallery-muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.cp-header, .cp-actions, .ah-tools, .ah-actions, .ah-room-nav, .room-menu-panel,
+    .room-sidebar, .invite-dialog, .ah-form-dialog, .watch-cue, .karaoke-stage,
+    .gallery-cinema, .room-music-player, .music-controls):where(:not(.reduced-motion)) :where(button, a[href]) {
+    transition: background-color var(--motion-touch), color var(--motion-touch), border-color var(--motion-touch),
+      box-shadow var(--motion-touch), scale var(--motion-touch) var(--ease-press);
+  }
+  :where(.cp-actions, .ah-tools, .ah-actions, .room-music-player, .invite-dialog, .gallery-cinema,
+    .room-sidebar, .karaoke-stage, .watch-omnibar) :where(button:enabled, a[href]):active {
+    scale: .98;
+  }
+  .ah-bay img, .ah-bay { transition: opacity var(--motion-control), box-shadow var(--motion-control); }
+  .after-hours-rooms .ah-image { animation: synq-fade-in var(--motion-scene) var(--ease-settle); }
+  :is(.search-placeholders, .ah-bay-placeholder, .gallery-decode, .screen-loading, .video-search-status) {
+    animation: synq-fade-in var(--motion-control) ease var(--motion-touch) backwards;
+  }
+  .watch-room :is(.watch-cue, .gallery-vacancy, .gallery-projection, .karaoke-panel:not([hidden]), .karaoke-invitation,
+    .activity-portals, .stage-view-enter) {
+    animation: synq-view-in var(--motion-view) var(--ease-settle);
+  }
+  .music-controls:not(.reduced-motion) :is(.artwork img, .listen-studio-title, .settings-grid, .listen-library),
+  .chat-log-content [data-arrived] > .chat-bubble-content,
+  .room-sidebar[data-after-chat] :is(.voice-panel, .people-list, .chat-pane:not([hidden])) {
+    animation: synq-view-in var(--motion-control) var(--ease-settle);
+  }
+  .room-sidebar[data-after-chat] .comm-tab-indicator { transition-timing-function: var(--ease-settle); }
+  .room-sidebar[data-after-chat] .typing-status:not(:empty),
+  .room-sidebar[data-after-chat] .social-scroll:has(.people-list) { animation: synq-fade-in var(--motion-control); }
+  .gallery-mat > img[data-ready=true] { animation: synq-fade-in var(--motion-view) ease-out; }
+  .gallery-contact { transition: opacity var(--motion-touch), border-color var(--motion-touch); }
+  .music-feedback > [data-present] { opacity: 0; transition: opacity var(--motion-touch) ease; }
+  .music-feedback > [data-present=true] { opacity: 1; }
+  @starting-style { .music-feedback > [data-present=true] { opacity: 0; } }
+}
+
+@media (min-width: 781px) and (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    .app-shell:not([data-tv]) {
+      & :is(dialog.invite-dialog, dialog.room-picture-dialog, dialog.ah-form-dialog, dialog.library-track-menu, .room-menu-panel[popover]) {
+        opacity: 0;
+        translate: 0 4px;
+        transition: opacity var(--motion-touch), translate var(--motion-touch) var(--ease-settle),
+          scale var(--motion-touch) var(--ease-settle), display var(--motion-touch) allow-discrete, overlay var(--motion-touch) allow-discrete;
+      }
+      & :is(dialog.invite-dialog, dialog.room-picture-dialog, dialog.ah-form-dialog, dialog.library-track-menu)[open],
+      & .room-menu-panel:popover-open {
+        opacity: 1;
+        translate: 0 0;
+        animation: none;
+        transition-duration: var(--motion-control);
+      }
+      & .room-menu-panel[popover] { scale: .99; translate: 0 -2px; }
+      & .room-menu-panel[data-above=true] { translate: 0 2px; }
+      & .room-menu-panel[popover]:popover-open { scale: 1; translate: 0 0; }
+      & dialog::backdrop {
+        opacity: 0;
+        transition: opacity var(--motion-touch), display var(--motion-touch) allow-discrete, overlay var(--motion-touch) allow-discrete;
+      }
+      & dialog[open]::backdrop { opacity: 1; }
+      @starting-style {
+        & :is(dialog.invite-dialog, dialog.room-picture-dialog, dialog.ah-form-dialog, dialog.library-track-menu)[open],
+        & .room-menu-panel[popover]:popover-open { opacity: 0; translate: 0 4px; }
+        & dialog[open]::backdrop { opacity: 0; }
+      }
+    }
+  }
+}

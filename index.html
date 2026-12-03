@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#f6f4ed" />
+    <script>
+      document.documentElement.classList.add('synq-starting')
+      try {
+        if (localStorage.getItem('synq.theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+          document.querySelector('meta[name="theme-color"]').content = '#272d2b'
+        }
+      } catch {}
+    </script>
+    <meta name="description" content="Synq brings friends and family into private online rooms for synchronized video, screen sharing, photo galleries, and live chat." />
+    <link rel="stylesheet" href="/src/loading.css" />
+    <link rel="icon" href="/synq.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/synq-192.png" />
+    <title>Synq — Private watch rooms for friends and family</title>
+    <style>
+      .public-home-fallback {
+        color-scheme: light;
+        color: #30352e;
+        background: #f6f4ed;
+        border: 1px solid #d6d5c9;
+        border-radius: 16px;
+        font: 1rem/1.6 system-ui, sans-serif;
+        max-width: 44rem;
+        margin: 2rem auto;
+        padding: clamp(1rem, 5vw, 2.5rem);
+      }
+      .public-home-fallback nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+      .public-home-fallback a { color: #874930; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <main class="synq-loading-page synq-boot">
+        <div class="synq-loading-lockup">
+          <span class="synq-loading-brand" aria-hidden="true">synq</span>
+          <div class="synq-loading-status" role="status"><span class="synq-loading-signal" aria-hidden="true"></span><span>Opening Synq…</span></div>
+        </div>
+      </main>
+      <main class="public-home-fallback">
+        <h1>Synq — Private watch rooms</h1>
+        <p>Synq is an independent software startup building browser-based watch rooms for friends and family. Watch videos in sync, share a screen, show photos, and chat together.</p>
+        <h2>Using Synq</h2>
+        <p>Sign in with Google to create a watch room. Invite guests by link or code, approve their requests, and choose a video to play in sync. Guests can add videos to the room’s shared queue.</p>
+        <h2>Why Synq uses Google sign-in</h2>
+        <p>Synq uses your Google email address to identify your account and your name and profile picture so other participants can recognize you inside a room.</p>
+        <nav aria-label="Company information">
+          <a href="/about.html">About Synq</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms</a>
+        </nav>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <title>Synq is offline</title>
+  <script>
+    try {
+      if (localStorage.getItem('synq.theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark'
+        document.querySelector('meta[name="theme-color"]').content = '#272d2b'
+      }
+    } catch {}
+  </script>
+  <style>
+    html { color-scheme:light; min-height:100%; background:radial-gradient(ellipse at top,#e6e9dd,#f6f4ed 68%); color:#30352e; font:1rem system-ui; }
+    html[data-theme="dark"] { color-scheme:dark; background:radial-gradient(ellipse at top,#35423a,#272d2b 68%); color:#eeeae0; }
+    body { margin:0; }
+    main { box-sizing:border-box; width:min(30rem,calc(100% - 32px)); margin:12vh auto; padding:clamp(22px,6vw,42px); border:1px solid #9d726966; border-radius:6px; background:#fbfaf5; box-shadow:0 22px 56px #101b3826; }
+    html[data-theme="dark"] main { background:#323937; }
+    h1 { margin:0; font-family:Georgia,serif; font-weight:400; font-size:clamp(36px,6vw,52px); letter-spacing:-.055em; line-height:1.1; }
+    p { line-height:1.6; }
+    button { border:0; border-radius:10px; background:#874930; color:#fff; padding:.75rem 1rem; font:inherit; font-weight:700; cursor:pointer; }
+    html[data-theme="dark"] button { background:#835038; color:#fff; }
+    button:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+  </style>
+</head>
+<body><main>
+  <h1>Synq is offline</h1>
+  <p>Reconnect to the internet to open the room and resume the session.</p>
+  <button onclick="location.reload()">Try again</button>
+</main></body>
+</html>

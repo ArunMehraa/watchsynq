@@ -1,0 +1,4 @@
+@media (prefers-reduced-motion: no-preference) {
+  img[data-progressive="ready"] { animation: synq-art-reveal 220ms ease-out; }
+  @keyframes synq-art-reveal { from { opacity: .78; } }
+}

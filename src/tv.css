@@ -1,0 +1,102 @@
+.tv-toggle {
+  flex: none;
+  white-space: nowrap;
+}
+
+.tv-landing {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  min-height: 70vh;
+  padding-block: clamp(48px, 9vh, 110px);
+  color: #fff3dc;
+  background: #38453d;
+  background: linear-gradient(90deg, #29372ff5, #303c34e0 47%, #37453988),
+    url('/cinema/twin-set.webp') center / cover;
+}
+
+.tv-landing-content { width: min(1440px, calc(100% - 2 * clamp(24px, 6vw, 96px))); }
+.tv-landing h1 {
+  max-width: 11ch;
+  margin: 0;
+  font: 400 clamp(48px, 8vw, 112px)/.95 var(--display-type);
+  letter-spacing: -.05em;
+}
+.tv-landing p {
+  max-width: 37ch;
+  margin-block: 22px;
+  color: #ecd9cc;
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1.4;
+}
+.tv-landing-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.tv-landing .button-outline {
+  color: #fff3dc;
+  background: #35443a;
+  border-color: #a17a6d;
+}
+.tv-landing .tv-remote-hint { max-width: none; font-size: clamp(15px, 1.6vw, 20px); }
+
+.app-shell[data-tv] { --tv-focus: var(--primary-ink); }
+.app-shell[data-tv] :is(button, a[href], input, textarea, select, summary):focus {
+  outline: 3px solid var(--tv-focus);
+  outline-offset: 2px;
+  scroll-margin: 10px;
+}
+.app-shell[data-tv] :is(.booth-directory li, .room-menu-panel, .room-tabs, .mode-options, .room-music-tools)
+  :is(button, a[href]):focus {
+  outline-offset: -4px;
+}
+.app-shell[data-tv] .button {
+  min-height: 48px;
+  font-size: clamp(15px, 1.5vw, 20px);
+}
+.app-shell[data-tv] .tv-landing-actions .button { min-height: 58px; padding-inline: 21px; }
+.app-shell[data-tv] :is(.icon-button, .room-back, .booth-directory li a, .room-menu-trigger) {
+  min-width: 44px;
+  min-height: 44px;
+}
+.app-shell[data-tv] .booth-directory li button {
+  min-height: 58px;
+  padding-inline: 7px;
+  font-size: clamp(19px, 1.8vw, 27px);
+}
+.app-shell[data-tv] .booth-directory li a { display: grid; place-items: center; }
+.app-shell[data-tv] :is(.room-tabs button, .room-menu-panel button, .room-menu-panel a, .room-music-tools button,
+  .room-music-player button, .playback-transport button, .transport-rate, .chat-form input,
+  .video-search-input input, .hub-search-form input) {
+  min-block-size: 44px;
+  font-size: clamp(13px, 1.2vw, 16px);
+}
+.app-shell[data-tv] :is(.room-music-tools .room-music-icon, .room-music-player button) { min-inline-size: 44px; }
+.app-shell[data-tv] .mode-option { min-height: 72px; }
+.app-shell[data-tv] .mode-option small { font-size: clamp(13px, 1.2vw, 17px); }
+.app-shell[data-tv] :is(.playback-transport, .mode-transport, .fullscreen-toolbar) {
+  gap: 9px;
+  font-size: 16px;
+}
+.app-shell[data-tv] .transport-rate { min-height: 44px; }
+.app-shell[data-tv] .device-join { width: min(660px, calc(100vw - 48px)); }
+.app-shell[data-tv] .device-join p { font-size: clamp(16px, 2vw, 21px); }
+.app-shell[data-tv] .device-join .device-code {
+  font-size: clamp(28px, 7vw, 66px);
+  letter-spacing: .09em;
+  white-space: nowrap;
+}
+.app-shell[data-tv] .stage-container:fullscreen:has(:is(.fullscreen-toolbar, .transport, .player-utility-bar) :focus)
+  :is(.fullscreen-toolbar, .transport, .player-utility-bar) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (min-width: 1100px) {
+  .app-shell[data-tv] { --page-gutter: clamp(28px, 3.2vw, 80px); }
+  .app-shell[data-tv] .header-inner { min-height: 66px; }
+  .app-shell[data-tv] :is(.room-sidebar .chat-bubble-text, .track-row, .queue-item, .device-join p) { font-size: 15px; }
+}
+
+@media (max-width: 640px) {
+  .app-shell[data-tv] .tv-landing { background-position: 59% center; }
+  .tv-toggle { min-width: 44px; }
+  .tv-toggle span { display: none; }
+}

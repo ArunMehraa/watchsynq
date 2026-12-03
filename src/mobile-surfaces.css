@@ -1,0 +1,30 @@
+@media (max-width: 780px) {
+  .app-shell:not([data-tv]):has(.after-hours-rooms,.watch-room[data-mobile-room]) :is(.invite-dialog,.room-menu-panel[data-mobile-sheet]) {
+    --text: #f5efe6; --muted: #c4b4a5; --raised: #26211e; --surface: #171514;
+    --well: #211d1b; --line: #e5b48638; --accent: #e5b486; --primary-ink: #eac19d; --on-accent: #20170f;
+    position: fixed; inset: auto 0 0; margin: 0 auto; width: min(100%,540px); max-width: 100%;
+    max-height: min(84dvh,calc(var(--room-viewport-height,100dvh) - 12px));
+    padding: 20px max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+    overflow-y: auto; overscroll-behavior: contain; color-scheme: dark; color: var(--text);
+    background: #171514; border: 1px solid var(--line); border-radius: 20px 20px 0 0;
+    box-shadow: 0 -12px 45px #0006;
+  }
+  .app-shell:not([data-tv]) .room-menu-panel[data-mobile-sheet]:popover-open {
+    top: auto; bottom: max(0px,calc(100dvh - var(--room-viewport-top,0px) - var(--room-viewport-height,100dvh)));
+  }
+  .app-shell:not([data-tv]) .room-menu-panel[data-mobile-sheet]::backdrop { background: #08070755; pointer-events: none; }
+  .app-shell:not([data-tv]):has(.after-hours-rooms,.watch-room[data-mobile-room]) .invite-dialog::backdrop { background: #080707b8; }
+  .app-shell:not([data-tv]):has(.after-hours-rooms,.watch-room[data-mobile-room]) :is(.invite-dialog,.room-menu-panel[data-mobile-sheet]) :is(button,a) {
+    min-height: 44px; min-width: 44px;
+  }
+  .app-shell:not([data-tv]):has(.after-hours-rooms,.watch-room[data-mobile-room]) .invite-dialog :is(input,select,textarea) {
+    font-size: 16px;
+  }
+  .app-shell:not([data-tv]) .invite-dialog .dialog-close { color: inherit; }
+  @media (prefers-reduced-motion: no-preference) {
+    .room-menu-panel[data-mobile-sheet]:popover-open,.watch-room[data-mobile-room] .invite-dialog[open],.after-hours-rooms .invite-dialog[open] {
+      animation: mobile-sheet-in .18s ease-out;
+    }
+    @keyframes mobile-sheet-in { from { opacity: 0; transform: translateY(12px); } }
+  }
+}
