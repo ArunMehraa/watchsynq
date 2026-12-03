@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+.pnpm-store/
+*.tsbuildinfo
+.DS_Store
+
+# Local planning and working notes
+/.10k/
+/.kiro/
+/AGENTS.md
+/SYNQ_CONTEXT.md
+/handoff.md
